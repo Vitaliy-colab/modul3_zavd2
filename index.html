@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="uk">
+	<head>
+		<meta charset="UTF-8" />
+		<title>AngularJS - Список імен</title>
+		<link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css" />
+		<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+	</head>
+	<body ng-app="contactApp" class="w3-container w3-padding-32 w3-light-grey">
+		<div
+			class="w3-card-4 w3-white w3-margin-auto"
+			style="max-width: 500px"
+			ng-controller="ContactController"
+		>
+			<div class="w3-container w3-teal">
+				<h2>Довідник контактів</h2>
+			</div>
+
+			<form class="w3-container w3-padding-16">
+				<p>
+					<label class="w3-text-teal"><b>Оберіть ім'я зі списку:</b></label>
+					<select
+						class="w3-select w3-border"
+						name="option"
+						ng-model="selectedPerson"
+					>
+						<option value="" disabled selected>Натисніть, щоб обрати</option>
+						<option ng-repeat="person in contacts" value="{{person.phone}}">
+							{{person.firstName}}
+						</option>
+					</select>
+				</p>
+
+				<div
+					ng-if="selectedPerson"
+					class="w3-panel w3-leftbar w3-border-teal w3-pale-green w3-animate-opacity"
+				>
+					<p><i>Обрано номер телефону:</i> <b>{{selectedPerson}}</b></p>
+				</div>
+			</form>
+		</div>
+
+		<script>
+			var app = angular.module('contactApp', [])
+			app.controller('ContactController', function ($scope) {
+				// Масив з 10 об'єктів
+				$scope.contacts = [
+					{
+						firstName: 'Олександр',
+						lastName: 'Іванов',
+						phone: '+380671111111',
+					},
+					{ firstName: 'Марія', lastName: 'Петренко', phone: '+380672222222' },
+					{
+						firstName: 'Дмитро',
+						lastName: 'Сидоренко',
+						phone: '+380673333333',
+					},
+					{ firstName: 'Олена', lastName: 'Коваль', phone: '+380674444444' },
+					{ firstName: 'Андрій', lastName: 'Бондар', phone: '+380675555555' },
+					{
+						firstName: 'Світлана',
+						lastName: 'Шевченко',
+						phone: '+380676666666',
+					},
+					{ firstName: 'Сергій', lastName: 'Ткаченко', phone: '+380677777777' },
+					{ firstName: 'Юлія', lastName: 'Лисенко', phone: '+380678888888' },
+					{ firstName: 'Ігор', lastName: 'Мороз', phone: '+380679999999' },
+					{ firstName: 'Наталія', lastName: 'Кравчук', phone: '+380670000000' },
+				]
+
+				$scope.selectedPerson = null
+			})
+		</script>
+	</body>
+</html>
